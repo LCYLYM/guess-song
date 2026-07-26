@@ -1,0 +1,39 @@
+name = "guess-song"
+main = "worker/src/index.ts"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Durable Objects bindings
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "RoomDO"
+
+[[durable_objects.bindings]]
+name = "ADMIN"
+class_name = "AdminDO"
+
+# Static assets — 前端 SPA（Vite 构建产物）
+[assets]
+directory = "./dist/web"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Secrets (set via `wrangler secret put`):
+# - ADMIN_TOKEN
+# - NCM_API (optional, external NeteaseCloudMusicApi service URL)
+# - NCM_PROXY_TOKEN (optional)
+# - BILI_API_PROXY / BILI_PROXY_TOKEN (optional)
+# - ITUNES_PROXY (optional)
+# - SPOTIFY_CLIENT_ID (optional)
+# - SPOTIFY_CLIENT_SECRET (optional)
+
+[observability]
+enabled = true
+
+[exports.RoomDO]
+type = "durable-object"
+storage = "sqlite"
+
+[exports.AdminDO]
+type = "durable-object"
+storage = "sqlite"

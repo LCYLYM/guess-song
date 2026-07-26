@@ -1,0 +1,150 @@
+:root {
+  /* 多巴胺能量场色板 */
+  --bg: #FFFBF5;
+  --surface: #FFFFFF;
+  --ink: #1A1330;
+  --muted: #6B6478;
+  --line: #EFE7DC;
+  --c-primary: #FF5470;   /* 粉红 */
+  --c-secondary: #3A86FF; /* 电蓝 */
+  --c-accent: #FFD23F;    /* 亮黄 */
+  --c-mint: #2EC4B6;      /* 薄荷 */
+  --c-grape: #9B5DE5;     /* 葡萄紫 */
+  --c-tang: #FF8C42;      /* 橘 */
+  --success: #16A34A;
+  --danger: #FF5470;
+  /* 圆角 */
+  --r: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+  /* 阴影 — 硬阴影是签名特征 */
+  --shadow-pink: 0 16px 36px rgba(255, 84, 112, .16);
+  --shadow-blue: 0 14px 30px rgba(58, 134, 255, .16);
+  --shadow-soft: 0 12px 34px rgba(26, 19, 48, .08);
+  --shadow-hard: 4px 4px 0 var(--ink);
+  /* 动画 */
+  --fast: 120ms;
+  --base: 220ms;
+  --pop: cubic-bezier(.34, 1.56, .64, 1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { overflow-x: hidden; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.6 "Poppins", "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--fast) var(--pop), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+button:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+button:active:not(:disabled) { transform: scale(.97); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+input {
+  font-family: inherit;
+  outline: none;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--c-grape);
+  outline-offset: 4px;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 22px 56px;
+}
+
+.home-hero {
+  padding: 46px 0 34px;
+  border-bottom: 2px solid var(--ink);
+  text-align: center;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: var(--c-grape);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(155, 93, 229, .18);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.home-hero h1 {
+  margin: 18px 0;
+  font-size: 5.4rem;
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: 0;
+}
+
+.home-hero h1 span {
+  display: inline-block;
+  margin: 0 .08em;
+  padding: 0 .14em .05em;
+  border-radius: 8px;
+  background: var(--c-accent);
+  box-shadow: 0 9px 0 rgba(255, 210, 63, .28);
+}
+
+.home-hero p { margin: 0; color: var(--muted); font-size: 1.15rem; }
+
+.hero-meter {
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  margin: 30px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.hero-meter i { height: 3px; background: var(--line); }
+.hero-meter i:nth-of-type(1) { background: var(--c-primary); }
+.hero-meter i:nth-of-type(2) { background: var(--c-secondary); }
+.hero-meter i:nth-of-type(3) { background: var(--c-mint); }
+
+.home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.home-panel { min-width: 0; padding: 28px; border-radius: 8px; }
+.create-panel { border: 2px solid var(--line); background: var(--surface); box-shadow: var(--shadow-soft); }
+.join-panel { background: var(--c-mint); color: #fff; box-shadow: 0 16px 36px rgba(46, 196, 182, .2); }
+.home-footer { margin-top: 48px; color: var(--muted); font-size: 14px; text-align: center; }
+
+@media (max-width: 760px) {
+  .page { padding: 14px 14px 40px; }
+  .home-hero { padding: 34px 0 28px; }
+  .home-hero h1 { font-size: 3.25rem; }
+  .home-hero p { max-width: 32ch; margin-inline: auto; font-size: 1rem; }
+  .hero-meter { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .hero-meter i { display: none; }
+  .home-actions { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+  .home-panel { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

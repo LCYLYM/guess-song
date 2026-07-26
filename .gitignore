@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.env
+.env.*
+!.env.example
+cf.env
+test-results/
+playwright-report/
+output/
+.playwright-cli/
+*.log
+.DS_Store
+claude_records/
+codex_records/
